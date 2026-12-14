@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cassino de Mentirinha</title>
+<meta name="claude:search" content="Sala de jogos de cassino de brincadeira com fichas fictícias: caça-níquel do gatinho em 3D, jogo do foguete que sobe e explode, roleta europeia em 3D, caça-níquel clássico em 3D e vinte-e-um contra um croupier. O jogador insere a quantidade de créditos que quiser na página inicial e o saldo vale em todos os jogos. Visual noturno de cassino com dourado e feltro verde. Nenhum dinheiro real envolvido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#120a14; --bg2:#1f1222; --panel:#28172c; --line:rgba(246,200,90,.22);
+  --gold:#f6c85a; --gold-dk:#a97a1d; --red:#d8323f; --green:#1c8f5f; --ink:#fff4e2; --muted:#c7aebd;
+  --display:"Bungee","Impact","Arial Black",system-ui,sans-serif;
+  --ui:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui);overflow-x:clip}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--gold)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(18,10,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.brand{font-family:var(--display);color:var(--gold);text-decoration:none;font-size:18px;line-height:1;white-space:nowrap}
+.brand small{display:block;font-family:var(--ui);font-size:11px;color:var(--muted);letter-spacing:.04em}
+.back{display:none;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+body.in-game .back{display:inline-block}
+.gname{font-family:var(--display);font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.bal{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px}
+.bal b{font-variant-numeric:tabular-nums;font-size:16px;white-space:nowrap}
+.bal a{background:var(--gold);color:#3a2205;border-radius:999px;padding:4px 10px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.icon-btn{background:var(--panel);border:1px solid var(--line);border-radius:999px;width:38px;height:38px;flex:none;font-size:15px}
+.icon-btn[aria-pressed="false"]{opacity:.5}
+
+/* hub */
+main{padding:0 max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.hub{max-width:1240px;margin:0 auto;display:grid;gap:28px;padding-top:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.02;margin:0 0 10px;color:var(--gold);text-wrap:balance}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.marquee{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#4a1631,#1d0c1f 70%);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px}
+.marquee svg{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.marquee > div{position:relative;margin:0 -26px -26px;padding:56px 26px 26px;background:linear-gradient(0deg,rgba(29,12,31,.97) 55%,rgba(29,12,31,0))}
+.wallet{background:linear-gradient(180deg,#2c1a31,#20122a);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:14px;align-content:start}
+.wallet h2{margin:0;font-size:18px}
+.big-bal{font-family:var(--display);font-size:clamp(30px,5vw,42px);color:var(--gold);line-height:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.big-bal small{display:block;font-family:var(--ui);font-size:13px;color:var(--muted);margin-top:6px}
+.amt{display:flex;gap:8px}
+.amt label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.amt input{flex:1;font-size:18px;background:#160c18;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-variant-numeric:tabular-nums;min-height:48px}
+.amt button,.btn{background:var(--gold);color:#3a2205;border:0;border-radius:12px;padding:10px 16px;font-weight:700;min-height:48px;box-shadow:0 3px 0 var(--gold-dk)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{background:#160c18;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px}
+.wallet .note{font-size:13px;color:var(--muted);margin:0}
+.wallet .msg{min-height:1.4em;margin:0;font-size:14px;color:var(--gold)}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;justify-self:start;padding:0}
+
+.games h2{font-family:var(--display);font-weight:400;font-size:26px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card .art{aspect-ratio:16/10;display:block;width:100%}
+.card .txt{padding:14px 16px 16px;display:grid;gap:4px;flex:1}
+.card h3{margin:0;font-family:var(--display);font-weight:400;font-size:20px;color:var(--gold)}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.card .tag{justify-self:start;margin-top:6px;font-size:12px;font-weight:600;background:#160c18;border-radius:999px;padding:3px 10px;color:var(--ink)}
+.fine{color:var(--muted);font-size:14px;max-width:70ch;margin:0}
+
+/* game stage */
+.stage{max-width:1240px;margin:0 auto;padding-top:14px}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+.loading .bar{width:220px;height:6px;border-radius:9px;background:var(--panel);margin:12px auto 0;overflow:hidden}
+.loading .bar i{display:block;height:100%;width:40%;background:var(--gold);animation:load 1s ease-in-out infinite alternate}
+@keyframes load{to{transform:translateX(150%)}}
+
+/* shared game ui */
+.g-wrap{display:grid;gap:14px}
+.g-canvas{position:relative;width:100%;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;touch-action:manipulation}
+.g-canvas canvas{display:block;width:100%;height:100%}
+.deck{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 12px;text-align:center;min-width:96px}
+.pill .lbl{display:block;font-size:12px;color:var(--muted)}
+.pill b{font-size:18px;font-variant-numeric:tabular-nums}
+.stepper{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:0;background:#3a2140;font-size:20px;font-weight:700}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper div{min-width:84px;text-align:center}
+.stepper .lbl{display:block;font-size:12px;color:var(--muted)}
+.stepper b{font-variant-numeric:tabular-nums;font-size:18px}
+.spinbtn{width:92px;height:92px;border-radius:50%;border:4px solid var(--gold);font-family:var(--display);font-size:16px;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#43d69f,#1c8f5f 50%,#0d5236);box-shadow:0 5px 0 var(--gold-dk),0 10px 22px rgba(0,0,0,.45);transition:transform .08s}
+.spinbtn:active{transform:translateY(3px)}
+.spinbtn:disabled{filter:saturate(.3) brightness(.75);cursor:default}
+.chip-t{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px}
+.chip-t[aria-pressed="true"]{background:var(--gold);color:#3a2205;border-color:var(--gold)}
+.g-msg{text-align:center;min-height:1.5em;margin:0;font-weight:600}
+.g-info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.g-info summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.g-info ul{margin:10px 0 0;padding-left:18px;color:var(--muted);display:grid;gap:4px}
+.g-info strong{color:var(--ink)}
+.paygrid{list-style:none;padding:0!important;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px!important}
+.paygrid li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:3px;color:var(--ink)}
+.paygrid b{color:var(--gold);font-variant-numeric:tabular-nums}
+.nofunds{text-align:center;color:var(--gold);font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--gold);color:#3a2205;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center}
+.bigwin{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,4,10,.55);z-index:5;pointer-events:none;text-align:center}
+.bigwin div{font-family:var(--display);color:var(--gold);font-size:clamp(30px,7vw,54px);line-height:1.05;text-shadow:0 4px 0 #6b1020,0 0 30px rgba(246,200,90,.6);animation:zoom .45s cubic-bezier(.2,1.4,.4,1)}
+.bigwin small{display:block;color:var(--ink);font-size:.6em}
+@keyframes zoom{from{transform:scale(.3);opacity:0}}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .marquee{min-height:200px}
+  .brand small{display:none}
+  .gname{display:none}
+}
+@media (max-width:420px){ .bal{padding-left:10px} .bal a{padding:4px 8px} .spinbtn{width:80px;height:80px} }
+@media (prefers-reduced-motion:reduce){ .card{transition:none} .loading .bar i{animation:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="back" href="#inicio">← Jogos</a>
+    <a class="brand" href="#inicio">Cassino de Mentirinha<small>fichas de brinquedo</small></a>
+    <span class="gname" id="gname"></span>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Som ligado">♪</button>
+    <div class="bal"><b id="topBal">0</b><a href="#creditos">+ Créditos</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="hub" id="hub">
+    <div class="hero">
+      <div class="marquee">
+        <svg viewBox="0 0 600 320" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+          <defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6c85a" stop-opacity=".45"/><stop offset="1" stop-color="#f6c85a" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="470" cy="110" r="150" fill="url(#glow)"/>
+          <g transform="translate(470 110)">
+            <circle r="92" fill="#5a2a12"/><circle r="84" fill="#1a0d0a"/>
+            <g id="wheelSeg"></g>
+            <circle r="44" fill="#7a3e1a"/><circle r="12" fill="#f6c85a"/>
+            <circle cx="0" cy="-70" r="6" fill="#fff"/>
+          </g>
+          <g transform="translate(250 40) rotate(-12)">
+            <rect width="74" height="104" rx="8" fill="#fff4e2"/><text x="10" y="28" font-size="24" font-weight="700" fill="#d8323f" font-family="Georgia,serif">A</text><text x="37" y="66" font-size="34" text-anchor="middle" fill="#d8323f">♥</text>
+          </g>
+          <g transform="translate(300 34) rotate(8)">
+            <rect width="74" height="104" rx="8" fill="#fff4e2"/><text x="10" y="28" font-size="24" font-weight="700" fill="#1a1a1a" font-family="Georgia,serif">K</text><text x="37" y="66" font-size="34" text-anchor="middle" fill="#1a1a1a">♠</text>
+          </g>
+          <g fill="#f6c85a"><circle cx="420" cy="232" r="22"/><circle cx="420" cy="224" r="22" fill="#ffd978"/><circle cx="460" cy="244" r="22"/><circle cx="460" cy="236" r="22" fill="#ffd978"/></g>
+        </svg>
+        <div>
+          <h1>Cassino de Mentirinha</h1>
+          <p>Cinco jogos de cassino para jogar à vontade com fichas de brinquedo. Você escolhe quantos créditos quer, e eles valem em todos os jogos.</p>
+        </div>
+      </div>
+      <form class="wallet" id="walletForm">
+        <h2>Seus créditos</h2>
+        <div class="big-bal" id="hubBal">0<small>fichas disponíveis</small></div>
+        <div class="amt">
+          <label for="creditAmt">Quantos créditos inserir</label>
+          <input id="creditAmt" type="number" inputmode="decimal" min="1" max="1000000000" step="any" placeholder="Quanto quer colocar?">
+          <button type="submit">Inserir</button>
+        </div>
+        <div class="quick" id="quick"></div>
+        <p class="msg" id="walletMsg" role="status"></p>
+        <p class="note">Os créditos são de brincadeira: não se compram, não se sacam e ficam só neste navegador.</p>
+        <button type="button" class="reset" id="zeroBtn">Zerar saldo</button>
+      </form>
+    </div>
+
+    <section class="games">
+      <h2>Escolha um jogo</h2>
+      <div class="grid" id="gameGrid"></div>
+    </section>
+
+    <p class="fine">Todos os jogos usam as mesmas regras de chance dos jogos de verdade. Por isso, quanto mais você joga, mais o saldo tende a cair: em cassino, a casa sempre leva uma pequena parte de cada aposta. Aqui isso não custa nada, mas é bom saber.</p>
+  </section>
+
+  <section class="stage" id="stage" hidden></section>
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/gatinho.js"></script>
+<script src="js/rocketz.js"></script>
+<script src="js/roleta.js"></script>
+<script src="js/slots.js"></script>
+<script src="js/cardz.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
