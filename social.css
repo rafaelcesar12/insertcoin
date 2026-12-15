@@ -74,7 +74,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .profile-banner::before { background: none; }
 #steam-library { scroll-margin-top: 70px; }
 @media (min-width: 1101px) {
-  .shell { grid-template-columns: minmax(194px,240px) minmax(0,680px) minmax(220px,280px); gap: 12px; justify-content: center; }
+  .shell { grid-template-columns: minmax(0,680px) minmax(220px,280px); gap: 24px; justify-content: center; }
 }
 @media (max-width: 640px) {
   .topbar { gap: 6px; padding: 0 10px; }
@@ -145,10 +145,7 @@ body.auth-page{display:flex;flex-direction:column;align-items:stretch;justify-co
 .auth-page #reset-status:empty{display:none}
 @media(max-width:480px){.auth-page>.topbar{padding:0 20px}.auth-page .auth-card{padding:24px}.auth-page .auth-wrap{padding:28px 0}}
 
-#site-navigation{position:fixed;top:76px;left:16px;width:185px;display:flex;flex-direction:column;gap:4px;z-index:30}
-#site-navigation a{padding:11px 14px;color:var(--text);border-radius:7px;font-weight:600;font-size:14px}
-#site-navigation a:hover,#site-navigation a[aria-current]{background:#242424}
-body.with-navigation{padding-left:210px}
+
 .squad-room{max-width:1000px;margin:auto;padding:28px 24px}
 .squad-room h1{margin-bottom:12px}#room-actions,#common-games{margin:18px 0}
 #squad-chat{border:1px solid var(--border);border-radius:10px;padding:20px;background:var(--bg-card)}
@@ -156,4 +153,38 @@ body.with-navigation{padding-left:210px}
 #messages article{padding:10px;border-bottom:1px solid var(--border)}#messages p{white-space:pre-wrap;overflow-wrap:anywhere}
 #messages time{font-size:12px;color:var(--text-muted)}
 #send-message{display:flex;gap:10px}#send-message input{flex:1;min-width:0}
-@media(max-width:800px){body.with-navigation{padding-left:0;padding-bottom:70px}#site-navigation{top:auto;bottom:0;left:0;width:100%;flex-direction:row;overflow-x:auto;background:#111;border-top:1px solid var(--border)}#site-navigation a{white-space:nowrap;font-size:12px;padding:16px 12px}}
+
+/* ── Layout comum: topo + menu lateral (navigation.js) ── */
+:root{--topbar-h:60px;--nav-w:232px}
+body>.topbar{position:sticky;top:0;z-index:100;height:var(--topbar-h);padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg-card);border-bottom:1px solid var(--border);backdrop-filter:none}
+body>.topbar .topbar-logo{color:var(--text);font-size:21px;text-shadow:none}
+body>.topbar .topbar-right{display:flex;align-items:center;gap:8px}
+body>.topbar .btn{padding:7px 14px;font-size:12px}
+body.with-navigation{padding-left:var(--nav-w)}
+body.with-navigation>.topbar{margin-left:calc(-1 * var(--nav-w))}
+#site-navigation{position:fixed;top:var(--topbar-h);left:0;bottom:0;width:var(--nav-w);padding:16px 12px;display:flex;flex-direction:column;gap:12px;background:var(--bg);border-right:1px solid var(--border);overflow-y:auto;z-index:90}
+#site-navigation .nav-links{display:flex;flex-direction:column;gap:4px}
+#site-navigation .nav-links a{display:flex;align-items:center;gap:8px;padding:11px 14px;color:var(--text);border-radius:7px;font-weight:600;font-size:15px;text-decoration:none}
+#site-navigation .nav-links a:hover,#site-navigation .nav-links a[aria-current]{background:#242424}
+#site-navigation .nav-admin{color:var(--neon-pink)!important}
+#site-navigation .nav-badge{margin-left:auto;background:#e5484d;color:#fff;border-radius:100px;padding:1px 7px;font-size:11px}
+#site-navigation .nav-badge[hidden],#site-navigation .nav-user[hidden]{display:none}
+#site-navigation .nav-user{margin-top:auto;display:block;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);text-decoration:none}
+#site-navigation .nav-user:hover{border-color:var(--border-hot)}
+.nav-user-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.nav-user .avatar{width:36px;height:36px;font-size:14px;flex:none;overflow:hidden}
+.nav-user .avatar img{width:100%;height:100%;object-fit:cover}
+.nav-user-info{display:flex;flex-direction:column;min-width:0}
+.nav-user-info strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-user-info small{font-size:11px;color:var(--text-muted)}
+.nav-user .xp-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.nav-user .xp-bar-wrap{display:block}
+.nav-user .xp-bar-fill{display:block}
+@media(max-width:800px){
+  body.with-navigation{padding-left:0;padding-bottom:64px}
+  body.with-navigation>.topbar{margin-left:0}
+  #site-navigation{top:auto;bottom:0;width:100%;height:auto;padding:0;flex-direction:row;border-right:0;border-top:1px solid var(--border);background:var(--bg-card)}
+  #site-navigation .nav-links{flex-direction:row;overflow-x:auto;gap:0}
+  #site-navigation .nav-links a{white-space:nowrap;font-size:12px;padding:16px 12px;border-radius:0}
+  #site-navigation .nav-user{display:none}
+}

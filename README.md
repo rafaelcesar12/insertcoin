@@ -1,5 +1,7 @@
 # 🎮 INSERT COIN v2 — Guia de Atualização
 
+Site: **https://insertcoinxp.vercel.app** (o endereço antigo, insertcoin-chi.vercel.app, redireciona para cá).
+
 ## 📁 Arquivos desta versão
 
 Substitua os arquivos abaixo no seu repositório GitHub (ou suba todos novamente para a Vercel):
@@ -52,7 +54,7 @@ Após criar sua conta na Insert Coin:
 5. Encontre o campo `isAdmin` e mude para `true`
 6. Salve
 
-Pronto — o menu Admin aparecerá na sidebar e você poderá acessar `insertcoin-chi.vercel.app/admin.html`.
+Pronto — o menu Admin aparecerá na sidebar e você poderá acessar `insertcoinxp.vercel.app/admin.html`.
 
 ---
 

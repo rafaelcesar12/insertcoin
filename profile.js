@@ -227,10 +227,6 @@ function showSaveMsg(msg, ok) {
   setTimeout(() => (el.style.display = "none"), 3000);
 }
 
-document.getElementById("btn-logout").addEventListener("click", async () => {
-  await logoutUser();
-  window.location.href = "index.html";
-});
 
 function escHtml(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

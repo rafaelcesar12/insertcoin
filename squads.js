@@ -176,10 +176,6 @@ function showSqError(msg) {
   el.style.display = "block";
 }
 
-document.getElementById("btn-logout").addEventListener("click", async () => {
-  await logoutUser();
-  window.location.href = "index.html";
-});
 
 function showToast(msg, type = "success") {
   const c = document.getElementById("toast-container");

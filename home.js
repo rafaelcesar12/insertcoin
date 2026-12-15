@@ -28,24 +28,15 @@ window.addEventListener("beforeunload", () => setUserOnline(user.uid, false).cat
 
 // UI
 setTopBar();
-setSidebarUser();
-setDate();
 loadFeed();
 loadOnlinePlayers();
 loadSquadsWidget();
 loadFriendRequests();
-checkAdmin();
 
 // ── TOP BAR ──────────────────────────────────
 function setTopBar() {
   const nick = userProfile?.nickname || user.email;
-  document.getElementById("top-nick").textContent = nick;
   setAvatarEl(document.getElementById("comp-avatar"), nick, userProfile?.avatarUrl);
-}
-
-function setDate() {
-  const opts = { weekday: "short", day: "2-digit", month: "long", year: "numeric" };
-  document.getElementById("top-date").textContent = new Date().toLocaleDateString("pt-BR", opts);
 }
 
 function setAvatarEl(el, nickname, avatarUrl = "") {
@@ -53,22 +44,6 @@ function setAvatarEl(el, nickname, avatarUrl = "") {
     el.innerHTML = `<img src="${avatarUrl}" style="width:100%;height:100%;object-fit:cover;" />`;
   } else {
     el.textContent = (nickname || "?")[0].toUpperCase();
-  }
-}
-
-function setSidebarUser() {
-  if (!userProfile) return;
-  const { nickname, xp = 0, level = 1, avatarUrl = "" } = userProfile;
-  document.getElementById("side-nick").textContent  = nickname;
-  document.getElementById("side-level").textContent = level;
-  document.getElementById("side-xp").textContent    = xp;
-  document.getElementById("side-xp-bar").style.width = `${xp % 100}%`;
-  setAvatarEl(document.getElementById("side-avatar"), nickname, avatarUrl);
-}
-
-function checkAdmin() {
-  if (userProfile?.isAdmin) {
-    document.getElementById("admin-nav-item").style.display = "block";
   }
 }
 
@@ -342,12 +317,9 @@ async function loadFriendRequests() {
   if (!userProfile?.friendRequests?.length) return;
   const widget = document.getElementById("friend-reqs-widget");
   const list   = document.getElementById("friend-reqs-list");
-  const badge  = document.getElementById("req-badge");
   const reqs   = userProfile.friendRequests;
 
   widget.style.display = "block";
-  badge.style.display  = "inline";
-  badge.textContent    = reqs.length;
 
   const profiles = await Promise.all(reqs.map(uid => getUserProfile(uid)));
   list.innerHTML = profiles.filter(Boolean).map(p => `
@@ -445,13 +417,6 @@ async function loadNews(src) {
     container.innerHTML = `<div class="feed-empty"><p>Erro ao carregar notícias.</p></div>`;
   }
 }
-
-// ── LOGOUT ───────────────────────────────────
-document.getElementById("btn-logout").addEventListener("click", async () => {
-  await setUserOnline(currentUser.uid, false).catch(() => {});
-  await logoutUser();
-  window.location.href = "index.html";
-});
 
 // ── TOAST ────────────────────────────────────
 function showToast(msg, type = "success") {
