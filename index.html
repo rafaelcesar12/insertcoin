@@ -1,273 +1,95 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Insert Coin — Login</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="assets/brand.png">
-  <style>
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      background: var(--bg);
-    }
-
-    /* Animated background grid */
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(0,224,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,224,255,0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
-      animation: gridMove 20s linear infinite;
-      pointer-events: none;
-    }
-    @keyframes gridMove {
-      from { background-position: 0 0, 0 0; }
-      to   { background-position: 40px 40px, 40px 40px; }
-    }
-
-    /* Glow orbs */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(80px);
-      pointer-events: none;
-      opacity: 0.35;
-    }
-    .orb-1 { width: 400px; height: 400px; background: var(--neon-purple); top: -10%; left: -10%; }
-    .orb-2 { width: 300px; height: 300px; background: var(--neon-blue); bottom: 5%; right: -5%; }
-
-    /* Auth container */
-    .auth-wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 400px;
-      padding: 20px;
-    }
-
-    /* Logo */
-    .logo {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-    .logo-icon {
-      font-size: 48px;
-      display: block;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 0 16px rgba(0,255,200,0.6));
-    }
-    .logo-name {
-      font-family: var(--font-head);
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      color: var(--neon-green);
-      text-shadow: var(--glow-green);
-    }
-    .logo-tagline {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.2em;
-      margin-top: 4px;
-    }
-
-    /* Auth card */
-    .auth-card {
-      background: rgba(10, 11, 30, 0.92);
-      border: 1px solid rgba(0,255,200,0.2);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 0 40px rgba(0,255,200,0.06);
-    }
-
-    .auth-card h2 {
-      font-family: var(--font-head);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--text);
-      margin-bottom: 24px;
-      text-align: center;
-    }
-
-    .btn-primary { width: 100%; margin-top: 8px; padding: 13px; font-size: 13px; }
-
-    .auth-links {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 20px;
-      font-size: 13px;
-    }
-    .auth-links a {
-      color: var(--text-muted);
-      transition: color var(--transition);
-    }
-    .auth-links a:hover { color: var(--neon-green); }
-
-    .error-msg {
-      background: rgba(255,51,85,0.1);
-      border: 1px solid rgba(255,51,85,0.3);
-      border-radius: var(--radius);
-      color: #ff3355;
-      font-size: 13px;
-      padding: 10px 14px;
-      margin-top: 12px;
-      display: none;
-    }
-
-    /* Pixel art corner decoration */
-    .pixel-corner {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: var(--neon-green);
-      border-style: solid;
-      opacity: 0.5;
-    }
-    .pc-tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
-    .pc-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
-    .pc-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
-    .pc-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
-    .auth-card { position: relative; }
-  </style>
-  <link rel="stylesheet" href="social.css" />
-</head>
-<body class="auth-page"><header class="topbar"><a class="topbar-logo" href="home.html"><img class="brand-logo" src="assets/brand.png" alt="">InsertCoin</a></header>
-  <div class="bg-grid"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-
-  <div class="auth-wrap">
-    <div class="logo">
-      <div class="logo-name"><img class="brand-logo" src="assets/brand.png" alt="">InsertCoin</div>
-    </div>
-
-    <div class="auth-card">
-      <div class="pixel-corner pc-tl"></div>
-      <div class="pixel-corner pc-tr"></div>
-      <div class="pixel-corner pc-bl"></div>
-      <div class="pixel-corner pc-br"></div>
-
-      <h2>Entrar no InsertCoin</h2>
-
-      <div class="form-group">
-        <label for="email">E-mail</label>
-        <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" />
-      </div>
-
-      <div class="form-group">
-        <label for="password">Senha</label>
-        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
-      </div>
-
-      <div class="error-msg" id="error-msg"></div>
-
-      <button class="btn btn-primary" id="btn-login">
-        <span id="btn-text">Entrar</span>
-        <div class="spinner" id="spinner" style="display:none"></div>
-      </button>
-
-      <div class="auth-links">
-        <a href="signup.html">Criar conta</a>
-        <a href="#" id="link-reset">Esqueci a senha</a>
-      </div>
-    </div>
-  <p id="reset-status" role="status" style="max-width:420px;margin:12px auto;text-align:center;"></p>
-  </div>
-  <div id="toast-container"></div>
-
-  <script type="module">
-    import { loginUser, resetPassword, redirectIfLoggedIn } from "./auth.js";
-
-    redirectIfLoggedIn();
-
-    const emailEl   = document.getElementById("email");
-    const passEl    = document.getElementById("password");
-    const btnLogin  = document.getElementById("btn-login");
-    const btnText   = document.getElementById("btn-text");
-    const spinner   = document.getElementById("spinner");
-    const errorMsg  = document.getElementById("error-msg");
-    const linkReset = document.getElementById("link-reset");
-
-    function showError(msg) {
-      errorMsg.textContent = msg;
-      errorMsg.style.display = "block";
-    }
-    function hideError() {
-      errorMsg.style.display = "none";
-    }
-    function setLoading(v) {
-      btnLogin.disabled = v;
-      btnText.style.display = v ? "none" : "inline";
-      spinner.style.display = v ? "block" : "none";
-    }
-    function showToast(msg, type = "success") {
-      const c = document.getElementById("toast-container");
-      const t = document.createElement("div");
-      t.className = `toast ${type}`;
-      t.textContent = msg;
-      c.appendChild(t);
-      setTimeout(() => t.remove(), 3100);
-    }
-
-    const firebaseErrors = {
-      "auth/user-not-found": "E-mail não encontrado.",
-      "auth/wrong-password": "Senha incorreta.",
-      "auth/invalid-email": "E-mail inválido.",
-      "auth/too-many-requests": "Muitas tentativas. Tente novamente mais tarde.",
-      "auth/invalid-credential": "E-mail ou senha incorretos."
-    };
-
-    btnLogin.addEventListener("click", async () => {
-      hideError();
-      const email    = emailEl.value.trim();
-      const password = passEl.value;
-
-      if (!email || !password) {
-        showError("Preencha todos os campos.");
-        return;
-      }
-
-      setLoading(true);
-      try {
-        await loginUser(email, password);
-        showToast("Login realizado! Redirecionando...");
-        setTimeout(() => (window.location.href = "home.html"), 800);
-      } catch (e) {
-        showError(firebaseErrors[e.code] || "Erro ao fazer login. Tente novamente.");
-        setLoading(false);
-      }
-    });
-
-    // Enter key
-    [emailEl, passEl].forEach(el =>
-      el.addEventListener("keydown", e => { if (e.key === "Enter") btnLogin.click(); })
-    );
-
-    linkReset.addEventListener("click", async (e) => {
-      e.preventDefault();
-      const email = emailEl.value.trim();
-      if (!email) {
-        showError("Digite seu e-mail para redefinir a senha.");
-        return;
-      }
-      try {
-        hideError();
-        await resetPassword(email);
-        document.getElementById("reset-status").textContent = "Se esse e-mail estiver cadastrado, você receberá um link para trocar a senha. Confira também a pasta de spam.";
-      } catch {
-        showError("Não foi possível enviar o e-mail. Verifique o endereço.");
-      }
-    });
-  </script>
-<script type="module" src="branding.js"></script>
-<script type="module" src="navigation.js"></script></body>
-</html>
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InsertCoin — Jogos de Rafael Cesar Alves</title>
+<meta name="description" content="Seis jogos de Rafael Cesar Alves para abrir no navegador. Descubra pistas, dispute partidas de futebol e teste seus reflexos.">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#100e18;color:#fff8ef;font:16px Arial,sans-serif;max-width:1380px;padding:0 5%}a,button{color:inherit;text-decoration:none;font:bold 15px Arial;cursor:pointer}button{background:none;border:none}header,footer,nav,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:88px}.logo{font:bold italic 26px Arial;letter-spacing:-1.6px}.logo:before{content:'Ⅰ';display:inline-grid;place-items:center;background:#ffbc54;color:#251329;width:29px;height:29px;border-radius:50%;box-shadow:3px 2px #db572e;margin-right:10px;transform:rotate(15deg);font:bold 19px Georgia}
+nav a,nav button{padding:12px}a:hover,button:hover{color:#ffc36b}:focus-visible{outline:3px solid #ffb342;outline-offset:4px}
+section{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:radial-gradient(circle at 76% 35%,#9945ff,transparent 42%),linear-gradient(115deg,#281443,#4d1aae);padding:6%;border:1px solid #ffffff24}
+small{font:bold 12px monospace;letter-spacing:1.7px;text-transform:uppercase;color:#ffd192}
+h1{font:italic 1000 clamp(48px,7.7vw,113px)/1 Arial;letter-spacing:-.075em;margin:22px 0 12px;text-transform:uppercase}
+p{line-height:1.55;color:#ddd6eb;margin:10px 0 24px}section p{font-size:clamp(17px,1.5vw,21px);max-width:44%}
+.actions{justify-content:start;flex-wrap:wrap}.cta,.more,#filters button{display:inline-block;padding:16px 23px;border-radius:99px;background:#ffbb57;color:#201227}.more,#filters button{background:#ffffff0b;border:1px solid #ffffff40;color:white}.cta:hover,.more:hover,#filters button:hover{background:white;color:#221536}
+svg{display:block;width:100%;height:100%;overflow:visible}section svg{position:absolute;right:0;top:0;width:48%;z-index:-1}
+.row{margin:56px 0 24px;flex-wrap:wrap}h2{font-size:36px;letter-spacing:-1.8px;margin:0}#filters{display:flex;flex-wrap:wrap;gap:6px}#filters button{padding:11px 16px;font-size:14px}#filters [aria-pressed=true]{background:#fff7ee;color:#171121}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+article{background:#1c1928;border:1px solid #ffffff16;border-radius:20px;overflow:hidden;transition:transform .22s}article:hover{transform:translateY(-4px)}
+.cover{display:block;width:100%;padding:0;position:relative;aspect-ratio:2;overflow:hidden;background:radial-gradient(ellipse at 50% 0,var(--light),var(--dark))}.cover svg{position:absolute;inset:0;color:white}
+.info{padding:22px}.info button{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;font:bold 24px Arial;letter-spacing:-1px;padding:10px 0 0}.info span{font-size:21px}.info p{margin:7px 0 0;font-size:15px}
+footer{margin:60px 0 24px;border-top:1px solid #ffffff28;padding:24px 0;flex-wrap:wrap}footer p{margin:0;font-size:14px}
+dialog{background:#211c30;border:1px solid #534769;border-radius:22px;color:white;width:min(460px,92%);padding:32px}dialog::backdrop{background:#080612ce}dialog h2{margin-top:26px}#close{position:absolute;right:12px;top:10px;font-size:26px;padding:8px}dialog a{margin-top:10px}
+@media(max-width:900px){#grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){header{height:72px}.logo{font-size:21px}nav{gap:0}nav a,nav button{padding:9px;font-size:14px}section{padding:54vw 6% 8%}section svg{height:53vw;width:100%}section p{max-width:none}h1{font-size:14vw;margin:12px 0}.row{margin:34px 0 18px}#filters button{padding:10px 12px}.cta,.more{padding:14px 17px}h2{font-size:30px}}
+@media(max-width:580px){#grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+</style>
+<body id="topo">
+<header><a class="logo" href="#topo">InsertCoin</a><nav><a href="#jogos">Jogos</a><button id="about">Sobre</button></nav></header>
+<main>
+<section id="hero"><small>★ Em destaque · Multijogador</small>
+<h1>Enigmata</h1><p>Uma resposta, várias pistas. Quem consegue acertar com menos dicas?</p>
+<div class="actions"><a class="cta" href="https://enigmata.onrender.com/">▶ &nbsp; Jogar agora</a><button class="more">Como jogar</button></div></section>
+<div class="row" id="jogos"><h2>Jogos <small id="count" aria-live="polite"></small></h2><div id="filters" role="group" aria-label="Filtrar jogos"></div></div>
+<div id="grid"></div></main>
+<footer><p>InsertCoin · Jogos de Rafael Cesar Alves</p><a href="#topo">Voltar ao topo ↑</a></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Fechar">×</button><div id="details"></div></dialog>
+<script>
+const games=[
+['Enigmata','Com amigos','Dicas progressivas','Descubra a resposta com o mínimo de pistas.','Leia a primeira pista e arrisque um palpite. Se ainda estiver em dúvida, espere a próxima dica. O desafio é acertar antes dos amigos usando menos pistas.','https://enigmata.onrender.com/','#ac61ff','#411491'],
+['Master League','Futebol','Simulação de carreira','Construa uma carreira dentro e fora de campo.','Crie seu jogador e tome decisões ao longo da carreira. Pense como atleta também fora das quatro linhas.','https://master-league-bice.vercel.app/','#ff855c','#a21545'],
+['FUT4F','Futebol','Online e offline','Troque os jogadores por discos e dispute o gol.','Escolha entre uma partida offline e uma disputa online. Posicione as jogadas com os discos para levar a bola até o gol adversário.','https://fut4f.onrender.com/','#598aff','#241592'],
+['Mímica Online','Com amigos','Câmera e chat','Use gestos para fazer a turma acertar a palavra.','Na sua vez, use a câmera para representar a palavra sem falar. Quando outra pessoa estiver encenando, envie seus palpites pelo chat.','https://mimicaonline.onrender.com/','#ff80c3','#91135a'],
+['Cassino de Mentirinha','Casual','Fichas fictícias','Roleta, cartas e caça-níqueis sem dinheiro real.','Escolha uma mesa ou máquina e use as fichas virtuais. No vinte-e-um, tente chegar o mais perto possível de 21 sem ultrapassar esse total.','cassino/','#ffac47','#b23814'],
+['Find It!','Com amigos','Cartas e reflexos','Encontre o símbolo que aparece nas duas cartas.','Compare as figuras das duas cartas e identifique o símbolo repetido antes dos outros jogadores.','https://finditgame.vercel.app/','#9b87ff','#5126ac']
+]
+const $=s=>document.querySelector(s)
+const shapes=[
+'<path fill="#ffae39" d="M-114-65 0-126 114-65 0 0Z"/><path fill="#ff7126" d="M0 0 114-65V62L0 128Z"/><path fill="#ffcf56" d="M-114-65 0 0V128L-114 62Z"/><path d="M-109-64 0-7 109-64M0-7V121" stroke="#fff2af" stroke-width="6"/><g fill="#441567" font-size="112"><text transform="translate(-58 53) skewY(29)">?</text><text transform="translate(57 53) skewY(-29)">?</text></g>',
+'<path d="M-108-72 -57-107Q0-54 57-107L108-72 83-17 64-28V99H-64V-28L-83-17Z" fill="#261443" stroke="#ffcb65" stroke-width="10"/><text y="56" font-size="120">10</text>',
+'<circle r="105" fill="#fff3db"/><path fill="#221a55" d="M0-49 48-13 29 42H-29L-48-13ZM-39-97 0-65 39-97ZM-102-26-64-15-94 34ZM102-26 64-15 94 34ZM-70 77-40 55-28 101ZM70 77 40 55 28 101Z"/>',
+'<rect x="-112" y="-83" width="224" height="159" rx="48" fill="#fff1df"/><path fill="#fff1df" d="M-55 65V116L10 65Z"/><path d="M-69-17q17-33 34 0M35-17q17-33 34 0M-33 18Q0 67 33 18" stroke="#701345" stroke-width="12" fill="none"/>',
+'<rect x="-79" y="-108" width="158" height="216" rx="18" fill="#fff3dd"/><text fill="#c52346" y="46" font-size="142">♦</text>',
+'<circle r="102" fill="#ffcf51"/><circle r="75" fill="#33145f"/><text y="38" font-size="111">★</text><path d="M70 70 123 123" stroke="#ffcf51" stroke-width="30"/>'
+]
+function art(i){
+return `<svg aria-hidden="true" viewBox="-250 -175 500 350">
+<g fill="none" stroke="#fff" opacity=".32"><ellipse rx="242" ry="108" transform="rotate(-26)"/><ellipse rx="222" ry="143" transform="rotate(32)"/></g>
+${Array.from({length:12},(_,j)=>`<path transform="translate(${Math.cos(j*.524)*196} ${Math.sin(j*.524)*140}) scale(${j%3===0?1:.42})" fill="${j%2?'#ffbc52':'#fff'}" d="M0-21Q1 0 19 0Q0 2 0 21Q-2 0-19 0Q0-2 0-21"/>`).join('')}
+<g transform="rotate(${i%2?12:-12})" style="filter:drop-shadow(0 15px 0 #22094866)" text-anchor="middle" font-family="Arial" font-weight="900" fill="white">${shapes[i]}</g></svg>`
+}
+$('#hero').insertAdjacentHTML('afterbegin',art(0))
+const modal=$('dialog')
+function show(title,body){
+$('#details').innerHTML='<h2 id="title">'+title+'</h2>'+body
+modal.showModal()
+}
+function openGame(i){
+const [name,,type,,rules,url]=games[i]
+show(name,`<p>${type}</p><strong>Como jogar</strong><p>${rules}</p><a class="cta" href="${url}">Abrir jogo ↗</a>`)
+}
+$('.more').onclick=()=>openGame(0)
+$('#close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal && !modal.matches(':hover'))modal.close()}
+$('#about').onclick=()=>show('Sobre o InsertCoin','<p>Sou Rafael Cesar Alves. O InsertCoin reúne os jogos que crio para o navegador.</p><p>Você pode explorar o catálogo sem criar conta. Alguns jogos abrem em outros sites e têm seus próprios requisitos.</p><a class="cta" href="https://github.com/rafaelcesar12">Perfil no GitHub ↗</a>')
+games.forEach(([name,,type,summary,,,light,dark],i)=>{
+const card=document.createElement('article')
+card.innerHTML=`<button class="cover" tabindex="-1" aria-label="Detalhes de ${name}" style="--light:${light};--dark:${dark}">${art(i)}</button><div class="info"><small>${type}</small><button>${name} <span>↗</span></button><p>${summary}</p></div>`
+card.querySelectorAll('button').forEach(b=>b.onclick=()=>openGame(i))
+$('#grid').append(card)
+})
+for(const label of ['Todos',...new Set(games.map(g=>g[1]))]){
+const b=document.createElement('button')
+b.textContent=label
+b.onclick=()=>{
+let count=0
+document.querySelectorAll('article').forEach((card,i)=>{
+card.hidden=label!=='Todos'&&games[i][1]!==label
+if(!card.hidden)count++
+})
+$('#count').textContent='('+count+')'
+for(const item of $('#filters').children)item.setAttribute('aria-pressed',item===b)
+}
+$('#filters').append(b)
+}
+$('#filters button').click()
+</script></body></html>
