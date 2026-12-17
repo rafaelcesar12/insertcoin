@@ -70,7 +70,7 @@ show(name,`<p>${type}</p><strong>Como jogar</strong><p>${rules}</p><a class="cta
 $('.more').onclick=()=>openGame(0)
 $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal && !modal.matches(':hover'))modal.close()}
-$('#about').onclick=()=>show('Sobre o InsertCoin','<p>Sou Rafael Cesar Alves. O InsertCoin reúne os jogos que crio para o navegador.</p><p>Você pode explorar o catálogo sem criar conta. Alguns jogos abrem em outros sites e têm seus próprios requisitos.</p><a class="cta" href="https://github.com/rafaelcesar12">Perfil no GitHub ↗</a>')
+$('#about').onclick=()=>show('Sobre o InsertCoin','<p>Sou Rafael Cesar Alves. O InsertCoin reúne os jogos que crio para o navegador.</p><p>Você pode explorar o catálogo sem criar conta. Alguns jogos abrem em outros sites e têm seus próprios requisitos.</p>')
 games.forEach(([name,,type,summary,,,light,dark],i)=>{
 const card=document.createElement('article')
 card.innerHTML=`<button class="cover" tabindex="-1" aria-label="Detalhes de ${name}" style="--light:${light};--dark:${dark}">${art(i)}</button><div class="info"><small>${type}</small><button>${name} <span>↗</span></button><p>${summary}</p></div>`
