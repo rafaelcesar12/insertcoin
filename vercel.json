@@ -1,0 +1,66 @@
+{
+  "buildCommand": "node build.cjs",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/home.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/games.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/signup.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/friends.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/profile.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/squad.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/squads.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/universo-steam.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/eventos.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/numero.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/login.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
+}
