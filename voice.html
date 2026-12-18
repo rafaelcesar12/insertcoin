@@ -1,11 +1,15 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sala de voz · InsertCoin</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="social.css"><link rel="stylesheet" href="voice.css"></head>
-<body><header class="voice-header"><a class="topbar-logo" href="home.html"><img class="brand-logo" src="assets/brand.png" alt="">InsertCoin</a><a href="squads.html">Voltar aos squads</a></header>
-<main class="voice-layout"><aside><h2 id="squad-name">Squad</h2><p>Canal de voz</p><strong class="channel">◖))　Geral</strong><h3>Na chamada</h3><ul id="people"></ul><h3>Transmissões</h3><div id="broadcasts"></div></aside>
-<section class="voice-stage"><header><h1>Geral</h1><p id="status" role="status">Carregando sala…</p></header>
-<div id="streams"><div id="screen-stage"><p id="empty">Escolha uma transmissão para assistir.</p></div><div id="cameras"></div></div>
-<footer><label id="stream-volume-control" hidden>Volume da transmissão <input id="stream-volume" type="range" min="0" max="100" value="100" aria-label="Volume da transmissão"><output id="stream-volume-value">100%</output></label><button id="mute-stream" class="btn btn-ghost" hidden>Silenciar transmissão</button><button id="open-devices" class="btn btn-ghost"> Dispositivos</button><button class="btn btn-primary" id="join" disabled>Entrar na chamada</button><button class="btn btn-ghost" id="mic" disabled>Ativar microfone</button><button class="btn btn-ghost" id="camera" hidden>Ativar webcam</button><button class="btn btn-ghost" id="share" disabled>Compartilhar tela</button><button class="btn btn-ghost" id="switch" hidden>Trocar tela</button><button class="btn btn-ghost" id="listen" hidden>Ouvir chamada</button><button class="btn btn-danger" id="leave" disabled>Sair</button></footer></section></main>
+<meta name="referrer" content="strict-origin"><title>Chamada · InsertCoin</title><link rel="stylesheet" href="voice.css"></head>
+<body><header class="voice-header"><a class="logo" href="/">InsertCoin</a><a href="/" target="_blank" rel="noopener">Abrir jogos ↗</a></header>
+<section id="gate"><h1>Chamada com amigos</h1><p>Entre com sua conta InsertCoin para criar uma sala ou usar um código de convite.</p>
+<form id="login"><label>E-mail<input type="email" id="email" autocomplete="username" required></label><label>Senha<input id="password" type="password" autocomplete="current-password" minlength="6" required></label><button type="submit" disabled>Entrar</button><button type="button" id="signup" disabled>Criar conta</button><button type="button" id="reset" disabled>Esqueci minha senha</button></form><output role="status" id="feedback">Carregando…</output></section>
+<main class="voice-layout" hidden><aside><h2>Na chamada</h2><ul id="people"></ul><h3>Transmissões</h3><div id="broadcasts"></div></aside>
+<section class="voice-stage"><header><h1>Chamada com amigos</h1>
+<div class="invite"><input id="nick" aria-label="Seu apelido" maxlength="24" placeholder="Seu apelido" autocomplete="nickname"><input id="code" aria-label="Código da sala" placeholder="Cole o código da sala" autocomplete="off" spellcheck="false"><button id="copy">Copiar código</button><button id="create">Criar sala</button><button id="logout">Sair da conta</button></div>
+<p>O código permite novas entradas por 24 horas. Envie apenas a quem você quer convidar.</p><output id="notice"></output><p id="status" role="status">Carregando sala…</p></header>
+<div id="streams"><div id="screen-stage"><p id="empty">As câmeras aparecem aqui. Para ver uma tela, escolha Assistir em Transmissões.</p></div><div id="cameras"></div></div>
+<footer><label id="stream-volume-control" hidden>Volume da transmissão <input id="stream-volume" type="range" min="0" max="100" value="100" aria-label="Volume da transmissão"><output id="stream-volume-value">100%</output></label><button id="mute-stream" class="btn btn-ghost" hidden>Silenciar transmissão</button><button id="open-devices" class="btn btn-ghost"> Dispositivos</button><button class="btn btn-primary" id="join" disabled>Entrar na chamada</button><button class="btn btn-ghost" id="mic" disabled>Ativar microfone</button><button class="btn btn-ghost" id="camera" hidden>Ativar webcam</button><button class="btn btn-ghost" id="share" disabled>Compartilhar tela</button><button class="btn btn-ghost" id="switch" hidden>Trocar tela</button><button class="btn btn-ghost" id="listen" hidden>Ouvir chamada</button><button class="btn btn-danger" id="leave" disabled>Sair da chamada</button></footer></section></main>
 <dialog id="device-dialog" class="device-panel"><h2>Dispositivos</h2><button id="close-devices" class="btn btn-ghost">Fechar</button>
 <div class="device-grid">
 <label>Microfone<select id="audioinput"></select></label>
@@ -14,5 +18,5 @@
 </div><label><input type="checkbox" id="noise" checked> Reduzir ruído do microfone</label>
 <button class="btn btn-ghost" id="devices">Identificar dispositivos</button>
 <p id="device-status" role="status"></p></dialog>
-<div id="audio"></div><script type="module" src="voice.js"></script><script type="module" src="branding.js"></script>
-<script type="module" src="navigation.js"></script></body></html>
+<div id="audio"></div><script src="https://cdn.jsdelivr.net/npm/livekit-client@2.17.2/dist/livekit-client.umd.min.js" crossorigin="anonymous"></script>
+<script type="module">import('./voice.js').catch(()=>document.getElementById('feedback').textContent='Falha ao carregar a chamada. Recarregue a página.')</script></body></html>

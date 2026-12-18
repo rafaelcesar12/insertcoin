@@ -1,13 +1,12 @@
-import {Room,RoomEvent,Track} from "https://cdn.jsdelivr.net/npm/livekit-client@2.17.2/dist/livekit-client.esm.mjs";
-import {requireAuth} from "./auth.js";
-import {db} from "./firebase-config.js";
-import {doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {loginUser,registerUser,resetPassword,logoutUser} from "./auth.js";
+import {auth} from "./firebase-config.js";
+import {inMemoryPersistence,setPersistence} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+const {Room,RoomEvent,Track}=window.LivekitClient;
 import {screenCaptureOptions,switchScreen} from "./screen-share.js";
 
 const el = id => document.getElementById(id);
 const status = text => { el("status").textContent = text; };
-const squad = new URLSearchParams(location.search).get("squad");
-const user = await requireAuth();
+let user;
 const room = new Room();
 let busy = false;
 let allowed = false;
@@ -86,13 +85,6 @@ el("noise").onchange=async()=>{
   } catch { el("noise").checked=prefs.noise!=="off";el("device-status").textContent="Não foi possível alterar a redução de ruído."; }
 };
 navigator.mediaDevices?.addEventListener("devicechange",()=>devices().catch(()=>{}));
-async function settings() {
-  const response=await fetch("/api/voice",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+await user.getIdToken()},body:JSON.stringify({squad,settingsOnly:true})});
-  if(response.ok)cameraAllowed=(await response.json()).camera===true;
-  render();
-}
-
-
 function render() {
   const remoteScreen=!!watching && watching!==room.localParticipant.identity;
   el("mute-stream").hidden=!remoteScreen;
@@ -102,6 +94,10 @@ function render() {
   el("mute-stream").setAttribute("aria-pressed",String(streamMuted));
   const connected = room.state === "connected";
   const local = room.localParticipant;
+  for(const id of ['nick','code','create'])el(id).disabled=busy||room.state!=='disconnected';
+  el("join").hidden=connected;
+  el("share").hidden=!navigator.mediaDevices?.getDisplayMedia;
+  el("logout").disabled=busy;
   el("join").disabled = busy || !allowed || room.state !== "disconnected";
   for (const id of ["mic","share","switch","leave"]) el(id).disabled = busy || !connected;
   el("camera").hidden = !cameraAllowed;
@@ -191,10 +187,9 @@ function action(id, run) {
   };
 }
 action("join",async()=>{
+  if(!el("nick").value.trim()||!el("code").value.trim())throw new Error("Preencha seu apelido e o código da sala.");
   status("Entrando…");
-  const response = await fetch("/api/voice",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+await user.getIdToken()},body:JSON.stringify({squad})});
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error);
+  const data=await request({name:el("nick").value.trim(),code:el("code").value.trim()});
   cameraAllowed=data.camera===true;
   await room.connect(data.url,data.token,{autoSubscribe:false});
   if(el("audiooutput").value)await room.switchActiveDevice("audiooutput",el("audiooutput").value).catch(()=>{el("device-status").textContent="Usando a saída padrão do sistema.";});
@@ -208,14 +203,58 @@ action("switch",async()=>{const result=await switchScreen(room.localParticipant,
 action("listen",()=>room.startAudio());
 action("leave",()=>room.disconnect());
 window.addEventListener("pagehide",()=>room.disconnect());
-try {
-  const data = squad && (await getDoc(doc(db,"squads",squad))).data();
-  allowed = !!data?.members?.includes(user.uid);
-  if (allowed) {
-    el("squad-name").textContent = data.name;
-    devices().catch(()=>{});
-    settings().catch(()=>{});
-  }
-  status(allowed ? "Entre para ouvir. Ative o microfone quando quiser falar." : "Entre no squad para acessar a sala.");
-} catch { status("Não foi possível consultar o squad."); }
-render();
+
+async function request(body){
+  const response=await fetch('/api/voice',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await user.getIdToken()},body:JSON.stringify(body)})
+  const data=await response.json()
+  if(!response.ok)throw new Error(data.error||'Falha ao acessar a sala.')
+  return data
+}
+action('create',async()=>{
+  if(el('code').value&&!confirm('Substituir o código neste campo por um novo? A sala anterior continuará disponível.'))return
+  el('code').value=(await request({action:'create'})).code
+  status('Código criado. Copie e envie aos amigos. Depois clique em Entrar na chamada.')
+})
+el('copy').onclick=async()=>{
+  const code=el('code').value.trim()
+  if(!code){status('Crie uma sala ou cole um código primeiro.');return}
+  try{await navigator.clipboard.writeText(code);status('Código copiado.')}
+  catch{el('code').select();status('Copie o código manualmente.')}
+}
+el('logout').onclick=async()=>{await room.disconnect();await logoutUser();location.replace('/voice.html')}
+const feedback=el('feedback')
+const form=el('login')
+function lock(active){form.querySelectorAll('button').forEach(b=>b.disabled=active)}
+async function authenticate(mode){
+  if(!el('email').reportValidity()||(mode!=='reset'&&!form.reportValidity()))return
+  lock(true)
+  feedback.textContent='Aguarde…'
+  const email=el('email').value.trim()
+  try{
+    if(mode==='reset'){
+      await resetPassword(email)
+      feedback.textContent='Confira seu e-mail e a pasta de spam.'
+      return
+    }
+    const result=await (mode==='signup'?registerUser:loginUser)(email,el('password').value)
+    user=result.user
+    form.reset()
+    allowed=true
+    cameraAllowed=true
+    el('gate').hidden=true
+    document.querySelector('main').hidden=false
+    devices().catch(()=>{})
+    status('Cole o código ou crie uma sala. Microfone e câmera começam desligados.')
+    render()
+    el('nick').focus()
+  }catch(e){
+    feedback.textContent=mode==='signup'?'Não foi possível criar a conta. Confira o e-mail e use uma senha forte.':mode==='reset'?'Não foi possível enviar o e-mail. Tente novamente.':'Falha ao entrar. Confira o e-mail, a senha e a conexão.'
+  }finally{lock(false)}
+}
+form.onsubmit=e=>{e.preventDefault();authenticate('login')}
+el('signup').onclick=()=>authenticate('signup')
+el('reset').onclick=()=>authenticate('reset')
+await setPersistence(auth,inMemoryPersistence)
+feedback.textContent=''
+lock(false)
+render()

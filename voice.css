@@ -47,3 +47,29 @@
 #stream-volume-control[hidden]{display:none}
 #stream-volume{width:100px;padding:0;accent-color:#eee}
 #stream-volume-value{min-width:34px;font-variant-numeric:tabular-nums}
+
+*{box-sizing:border-box}
+:root{--border:#ffffff24;--text-muted:#ddd6eb;--text:#fff8ef;--bg-card:#211c30;color-scheme:dark;accent-color:#ffbb57}
+body{background:#100e18;color:var(--text);font:16px Arial,sans-serif;margin:0 auto;max-width:1440px}
+figure,ul,h1,h2{margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+.logo{font-size:21px}nav{gap:0}
+.voice-layout aside,.voice-stage{background:#1c1928;border-radius:22px}
+.voice-stage header{background:linear-gradient(115deg,#291448,#5922ac);padding:20px}
+.voice-stage h1{font-size:clamp(25px,3vw,38px);letter-spacing:-1px}
+#streams{background:#14101f;justify-content:safe center}
+button,input,select{font:bold 14px Arial;color:var(--text);background:#241d36;border:1px solid var(--border);padding:12px 16px;border-radius:22px;max-width:100%}
+button{cursor:pointer}button:hover:not(:disabled),#join,#copy{background:#ffbb57;color:#201227}
+button:disabled{opacity:.5;cursor:default}
+#leave{color:#fff;background:#a62c56}
+button[aria-pressed=true],.speaking{box-shadow:inset 0 0 0 2px #ffbb57;color:#ffcc82;background:#361c54}
+.invite{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#notice,#status{color:#ffdb9d;font-weight:bold}
+#people li{padding:9px;border-radius:9px}
+#streams:not(.watching):has(#cameras figure) #screen-stage{display:none}
+#screen-stage{flex-shrink:0}#screen-stage video{min-height:130px}
+#broadcasts button{overflow-wrap:anywhere}
+@media(max-width:700px){.voice-layout aside{order:2}.voice-header{padding:14px}.logo{font-size:21px}.voice-stage header{padding:16px}.voice-stage footer button{flex:auto}.invite input{width:100%}#streams{flex:auto;min-height:140px}}
+
+[hidden]{display:none!important}.logo{font:bold italic 25px Arial;letter-spacing:-1.5px}.logo:before{content:'Ⅰ';display:inline-grid;place-items:center;background:#ffbc54;color:#251329;width:29px;height:29px;border-radius:50%;box-shadow:3px 2px #db572e;margin-right:10px;transform:rotate(15deg);font:bold 19px Georgia}
+#gate{margin:7vh auto;width:min(92%,460px);padding:32px;border:1px solid var(--border);border-radius:24px;background:linear-gradient(145deg,#421981,#211c30 60%)}#gate form,#gate label{display:grid;gap:10px}#gate p{color:#ddd6eb;line-height:1.5}#gate button[type=submit]{background:#ffbb57;color:#211c30}#gate input{width:100%;font-size:16px}#gate h1{letter-spacing:-1px}#gate output{display:block;margin-top:12px;color:#ffdb9d}#code{width: min(100%,350px);font:15px monospace}#status{color:#fff}#notice{overflow-wrap:anywhere}.voice-stage h1{font-size:26px}
