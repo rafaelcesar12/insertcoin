@@ -225,6 +225,23 @@ el('logout').onclick=async()=>{await room.disconnect();await logoutUser();locati
 const feedback=el('feedback')
 const form=el('login')
 function lock(active){form.querySelectorAll('button').forEach(b=>b.disabled=active)}
+function authMessage(code,mode){
+  const messages={
+    'auth/email-already-in-use':'Este e-mail já tem conta no InsertCoin. Clique em Entrar com a senha antiga ou em Esqueci minha senha.',
+    'auth/invalid-email':'Confira o formato do e-mail.',
+    'auth/weak-password':'Use uma senha com pelo menos 6 caracteres.',
+    'auth/password-does-not-meet-requirements':'A senha não atende aos requisitos. Tente uma senha mais longa com maiúsculas, minúsculas, números e símbolos.',
+    'auth/too-many-requests':'Muitas tentativas. Aguarde antes de tentar novamente.',
+    'auth/network-request-failed':'Sem conexão com o serviço de contas. Verifique a rede e tente novamente.',
+    'auth/operation-not-allowed':'O serviço de contas está com esta opção desativada. Avise o responsável pelo site.',
+    'auth/user-disabled':'Conta desativada. Procure o responsável pelo site.'
+  }
+  if(['auth/invalid-credential','auth/wrong-password','auth/user-not-found'].includes(code))
+    return 'Confira seu e-mail e sua senha ou clique em Esqueci minha senha.'
+  if(messages[code])return messages[code]
+  const label=mode==='signup'?'criar a conta':mode==='reset'?'enviar o e-mail':'entrar'
+  return 'Não foi possível '+label+'. Código: '+(/^auth\/[a-z-]+$/.test(code)?code:'erro inesperado')
+}
 async function authenticate(mode){
   if(!el('email').reportValidity()||(mode!=='reset'&&!form.reportValidity()))return
   lock(true)
@@ -248,13 +265,14 @@ async function authenticate(mode){
     render()
     el('nick').focus()
   }catch(e){
-    feedback.textContent=mode==='signup'?'Não foi possível criar a conta. Confira o e-mail e use uma senha forte.':mode==='reset'?'Não foi possível enviar o e-mail. Tente novamente.':'Falha ao entrar. Confira o e-mail, a senha e a conexão.'
+    feedback.textContent=authMessage(e.code,mode)
+    if(e.code==='auth/email-already-in-use')form.querySelector('[type=submit]').focus()
   }finally{lock(false)}
 }
 form.onsubmit=e=>{e.preventDefault();authenticate('login')}
 el('signup').onclick=()=>authenticate('signup')
 el('reset').onclick=()=>authenticate('reset')
 await setPersistence(auth,inMemoryPersistence)
-feedback.textContent=''
+feedback.textContent='Já usava o InsertCoin? Sua conta anterior continua válida. Use Entrar ou Esqueci minha senha.'
 lock(false)
 render()
