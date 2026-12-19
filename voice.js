@@ -255,7 +255,9 @@ async function authenticate(mode){
     }
     const result=await (mode==='signup'?registerUser:loginUser)(email,el('password').value)
     user=result.user
-    form.reset()
+    // The recovery button has id="reset" and masks form.reset().
+    el('password').value=''
+    feedback.textContent=''
     allowed=true
     cameraAllowed=true
     el('gate').hidden=true
