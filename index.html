@@ -3,35 +3,42 @@
 <title>InsertCoin — Jogos de Rafael Cesar Alves</title>
 <meta name="description" content="Seis jogos de Rafael Cesar Alves para abrir no navegador. Descubra pistas, dispute partidas de futebol e teste seus reflexos.">
 <style>
-*{box-sizing:border-box}body{margin:auto;background:#100e18;color:#fff8ef;font:16px Arial,sans-serif;max-width:1380px;padding:0 5%}a,button{color:inherit;text-decoration:none;font:bold 15px Arial;cursor:pointer}button{background:none;border:none}header,footer,nav,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:88px}.logo{font:bold italic 26px Arial;letter-spacing:-1.6px}.logo:before{content:'Ⅰ';display:inline-grid;place-items:center;background:#ffbc54;color:#251329;width:29px;height:29px;border-radius:50%;box-shadow:3px 2px #db572e;margin-right:10px;transform:rotate(15deg);font:bold 19px Georgia}
-nav a,nav button{padding:12px}a:hover,button:hover{color:#ffc36b}:focus-visible{outline:3px solid #ffb342;outline-offset:4px}
-section{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:radial-gradient(circle at 76% 35%,#9945ff,transparent 42%),linear-gradient(115deg,#281443,#4d1aae);padding:6%;border:1px solid #ffffff24}
-small{font:bold 12px monospace;letter-spacing:1.7px;text-transform:uppercase;color:#ffd192}
-h1{font:italic 1000 clamp(48px,7.7vw,113px)/1 Arial;letter-spacing:-.075em;margin:22px 0 12px;text-transform:uppercase}
-p{line-height:1.55;color:#ddd6eb;margin:10px 0 24px}section p{font-size:clamp(17px,1.5vw,21px);max-width:44%}
-.actions{justify-content:start;flex-wrap:wrap}.cta,.more,#filters button{display:inline-block;padding:16px 23px;border-radius:99px;background:#ffbb57;color:#201227}.more,#filters button{background:#ffffff0b;border:1px solid #ffffff40;color:white}.cta:hover,.more:hover,#filters button:hover{background:white;color:#221536}
-svg{display:block;width:100%;height:100%;overflow:visible}section svg{position:absolute;right:0;top:0;width:48%;z-index:-1}
-.row{margin:56px 0 24px;flex-wrap:wrap}h2{font-size:36px;letter-spacing:-1.8px;margin:0}#filters{display:flex;flex-wrap:wrap;gap:6px}#filters button{padding:11px 16px;font-size:14px}#filters [aria-pressed=true]{background:#fff7ee;color:#171121}
-#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-article{background:#1c1928;border:1px solid #ffffff16;border-radius:20px;overflow:hidden;transition:transform .22s}article:hover{transform:translateY(-4px)}
-.cover{display:block;width:100%;padding:0;position:relative;aspect-ratio:2;overflow:hidden;background:radial-gradient(ellipse at 50% 0,var(--light),var(--dark))}.cover svg{position:absolute;inset:0;color:white}
-.info{padding:22px}.info button{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;font:bold 24px Arial;letter-spacing:-1px;padding:10px 0 0}.info span{font-size:21px}.info p{margin:7px 0 0;font-size:15px}
-footer{margin:60px 0 24px;border-top:1px solid #ffffff28;padding:24px 0;flex-wrap:wrap}footer p{margin:0;font-size:14px}
-dialog{background:#211c30;border:1px solid #534769;border-radius:22px;color:white;width:min(460px,92%);padding:32px}dialog::backdrop{background:#080612ce}dialog h2{margin-top:26px}#close{position:absolute;right:12px;top:10px;font-size:26px;padding:8px}dialog a{margin-top:10px}
-@media(max-width:900px){#grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){header{height:72px}.logo{font-size:21px}nav{gap:0}nav a,nav button{padding:9px;font-size:14px}section{padding:54vw 6% 8%}section svg{height:53vw;width:100%}section p{max-width:none}h1{font-size:14vw;margin:12px 0}.row{margin:34px 0 18px}#filters button{padding:10px 12px}.cta,.more{padding:14px 17px}h2{font-size:30px}}
-@media(max-width:580px){#grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
-@media(max-width:480px){header{height:auto;flex-wrap:wrap;justify-content:center;padding:15px 0;gap:6px}nav{justify-content:center;width:100%}}</style>
-<body id="topo">
-<header><a class="logo" href="#topo">InsertCoin</a><nav><a href="/voice.html" target="_blank" rel="noopener">Chamada ↗</a><a href="#jogos">Jogos</a><button id="about">Sobre</button></nav></header>
-<main>
-<section id="hero"><small>★ Em destaque · Multijogador</small>
-<h1>Enigmata</h1><p>Uma resposta, várias pistas. Quem consegue acertar com menos dicas?</p>
-<div class="actions"><a class="cta" href="https://enigmata.onrender.com/">▶ &nbsp; Jogar agora</a><button class="more">Como jogar</button></div></section>
-<div class="row" id="jogos"><h2>Jogos <small id="count" aria-live="polite"></small></h2><div id="filters" role="group" aria-label="Filtrar jogos"></div></div>
-<div id="grid"></div></main>
-<footer><p>InsertCoin · Jogos de Rafael Cesar Alves</p><a href="#topo">Voltar ao topo ↑</a></footer>
+*{box-sizing:border-box}body{margin:0;background:#11071e;color:#fff4df;font:16px Arial,sans-serif}a,button{cursor:pointer;font:inherit;color:inherit;background:none;text-decoration:none;border:none;padding:0}button:hover,a:hover{color:#ffd14b}:focus-visible{outline:4px solid white;outline-offset:4px}header,nav,.actions{display:flex;align-items:center;justify-content:space-between}header{height:72px;padding:0 5%;background:linear-gradient(90deg,#10051d,#251037,#10051d);border-bottom:1px solid #67396e}.logo{font:bold italic clamp(22px,2.5vw,42px) Arial;letter-spacing:-1px}.logo:before,.coin{content:"Ⅰ";display:inline-grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#fff794,#ffb31b 55%,#e65804);color:#ae4404;border:3px solid #ffdf53;box-shadow:inset 0 0 0 3px #ef8a00,2px 3px #ad3900;font:bold .7em Georgia;width:1.4em;height:1.4em;margin-right:10px;vertical-align:middle}nav{font-weight:bold;font-size:clamp(16px,1.5vw,26px);gap:3vw}nav>*{padding:9px 0}#all{color:#ffcb3e;border-bottom:3px solid}
+main{height:max(49vw,calc(100svh - 72px));max-height:65vw;position:relative;overflow:hidden;text-align:center;background:#35104d url(bg.png) center/100% 100% no-repeat;isolation:isolate;touch-action:pan-y}
+main:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 4vw #080219af;border-radius:2vw;z-index:5}
+h1{font-size:4.6vw;letter-spacing:-.05em;font-weight:1000;position:absolute;top:20%;width:100%;margin:0;text-shadow:0 .07em #370f48,0 0 .4em #140221}h1 b{font-size:.54em;color:#ffcd32;vertical-align:middle}
+.cart{position:absolute;bottom:33.5%;left:var(--x);width:var(--w);aspect-ratio:1.12;transform:translateX(-50%);border:.18vw solid #c794de;border-radius:9% 9% 5% 5%;background:linear-gradient(120deg,#75548a,#a674be 30%,#442459 80%);box-shadow:inset 0 .28vw #dec0f0,inset 0 -.45vw #371743,0 .45vw .5vw #180322;transition:left .34s,width .34s,opacity .2s;container-type:inline-size;color:white}
+.cart:before{content:"";position:absolute;inset:5% 0 11%;background:repeating-linear-gradient(#301736 0 3%,#915da9 4% 7%);border-radius:5%}
+.cart:after{content:"";position:absolute;bottom:4%;left:30%;width:40%;height:5%;border-radius:4px;background:#492254;box-shadow:0 2px #a374b8}
+.cart i{position:absolute;inset:2% 8% 29%;background-image:url(covers.png);background-size:300% auto;background-position:var(--col) var(--row);border-radius:6% 6% 0 0;box-shadow:0 0 0 2px #2b0a38}
+.cart span{position:absolute;inset:71% 8% 12%;display:grid;place-items:center;background:#210e30;border-radius:0 0 8px 8px;font-weight:900;font-size:9cqw;letter-spacing:-.04em;box-shadow:0 0 0 2px #2b0a38}
+.cart[aria-current=true]{border-color:#fff3ae;box-shadow:0 0 0 .14vw orange,0 0 1.4vw #ffad1a,inset 0 -.5vw #563452;z-index:2}
+.cart[aria-current=true] span{font-size:10cqw}.cart.long span{font-size:6.8cqw;line-height:1}
+.cart strong{display:none}.cart[aria-current=true] strong{display:block;position:absolute;bottom:102%;width:100%;color:#ffcb31;font-size:3vw;text-shadow:0 3px #973a11;animation:bob 1s infinite alternate ease-in-out}
+.cart[data-pos="3"]{visibility:hidden;opacity:0;transition:none}
+.arrow{position:absolute;top:55%;transform:translateY(-50%);z-index:4;background:#180821e8;border:3px solid #ffe7a4;border-radius:50%;width:max(44px,4vw);aspect-ratio:1;font:bold max(32px,3vw)/1 Arial;box-shadow:0 4px 10px #160521}
+#prev{left:7%}#next{right:7%}
+.caption{position:absolute;top:77%;width:100%;background:radial-gradient(ellipse closest-side,#100322 45%,transparent);text-shadow:0 2px 6px #140020,0 0 9px #140020}
+#summary{margin:0 auto 1.5vw;font-size:clamp(18px,1.85vw,36px);font-weight:800;max-width:65%}
+.actions{gap:1.5vw;justify-content:center;font-size:clamp(17px,1.7vw,32px);font-weight:bold}
+.actions>*{padding: .62em 1.65em;border-radius:90px;border:.19em solid #ce79fc;background:#220c33ee;box-shadow:0 5px 12px #11041e}
+#play{background:linear-gradient(#ffce42,#ffad00);border-color:#ffdd62;color:#190523;text-shadow:none}
+.actions>*:hover,.arrow:hover{filter:brightness(1.18);transform:scale(1.035)}.arrow:hover{transform:translateY(-50%) scale(1.08)}
+.coin{position:absolute;font-size:1.4vw;animation:spin 4s infinite linear;pointer-events:none}
+@keyframes spin{to{transform:rotateY(360deg)}}@keyframes bob{to{transform:translateY(-6px)}}
+dialog{width:min(92%,480px);border:1px solid #9b62bb;border-radius:22px;padding:30px;background:#22102f;color:inherit;line-height:1.55}dialog::backdrop{background:#0d031bd9}#close{position:absolute;right:18px;top:6px;font-size:32px}dialog a{color:#ffcb3e;font-weight:bold}dialog section button{display:block;width:100%;padding:10px;text-align:left;border-bottom:1px solid #64446f;font-weight:bold}select{color:white;background:#361a4e;border:1px solid #bf92d4;padding:9px;border-radius:8px}
+@media(max-width:950px){header{height:66px}main{max-height:none;height:max(640px,calc(100svh - 66px));background-size:auto 100%;background-position:center}.cart[data-pos="2"],.cart[data-pos="-2"]{display:none}.cart{width:min(27vw,24vh);left:calc(50% + var(--step)*30vw)}.cart[aria-current=true]{width:min(38vw,35vh)}h1{font-size:6vw;top:21%}.cart[aria-current=true] strong{font-size:28px}#prev{left:2%}#next{right:2%}.caption{top:76%;background:linear-gradient(transparent,#160524 30%);bottom:0;padding-top:12px}#summary{max-width:90%;margin-bottom:16px}.coin{font-size:20px}}
+@media(max-width:620px){header{height:92px;flex-direction:column;justify-content:center;gap:5px}nav{gap:26px}.logo{font-size:25px}main{height:max(570px,calc(100svh - 92px))}h1{font-size:8vw}.cart:not([aria-current=true]){visibility:hidden;opacity:0}.cart[aria-current=true]{width:min(63vw,34svh,296px)}.actions{gap:9px;font-size:16px}.actions>*{padding:13px 14px}.caption{top:74%}#summary{font-size:17px;min-height:42px}.coin{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(min-width:951px){main{min-height:54vw}h1{top:18.5%;font-size:4.2vw}.cart[aria-current=true] strong{font-size:2.35vw}.cart:not([aria-current=true]) span{font-size:10cqw}.cart.long span{font-size:7cqw}}
+@media(max-width:950px){.cart[aria-current=true]{width:min(38vw,30svh,285px)}}
+@media(max-width:620px){.cart[aria-current=true]{width:min(63vw,29svh,296px)}}
+</style>
+<body><header><a class="logo" href="/">InsertCoin</a><nav><button id="all">Jogos</button><a href="/voice.html" target="_blank" rel="noopener">Chamada ↗</a><button id="about">Sobre</button></nav></header>
+<main aria-label="Seleção de jogos"><h1><b>✦</b> Escolha seu jogo <b>✦</b></h1>
+<div class="coin" style="left:14%;top:34%">Ⅰ</div><div class="coin" style="right:13%;top:36%;animation-delay:-1s">Ⅰ</div>
+<button id="prev" class="arrow" aria-label="Jogo anterior">‹</button><div id="shelf"></div><button id="next" class="arrow" aria-label="Próximo jogo">›</button>
+<div class="caption"><p id="summary" aria-live="polite"></p><div class="actions"><a id="play">▶ &nbsp; Jogar agora</a><button id="rules">Como jogar</button></div></div></main>
 <dialog aria-labelledby="title"><button id="close" aria-label="Fechar">×</button><div id="details"></div></dialog>
 <script>
 const games=[
@@ -43,53 +50,77 @@ const games=[
 ['Find It!','Com amigos','Cartas e reflexos','Encontre o símbolo que aparece nas duas cartas.','Compare as figuras das duas cartas e identifique o símbolo repetido antes dos outros jogadores.','https://finditgame.vercel.app/','#9b87ff','#5126ac']
 ]
 const $=s=>document.querySelector(s)
-const shapes=[
-'<path fill="#ffae39" d="M-114-65 0-126 114-65 0 0Z"/><path fill="#ff7126" d="M0 0 114-65V62L0 128Z"/><path fill="#ffcf56" d="M-114-65 0 0V128L-114 62Z"/><path d="M-109-64 0-7 109-64M0-7V121" stroke="#fff2af" stroke-width="6"/><g fill="#441567" font-size="112"><text transform="translate(-58 53) skewY(29)">?</text><text transform="translate(57 53) skewY(-29)">?</text></g>',
-'<path d="M-108-72 -57-107Q0-54 57-107L108-72 83-17 64-28V99H-64V-28L-83-17Z" fill="#261443" stroke="#ffcb65" stroke-width="10"/><text y="56" font-size="120">10</text>',
-'<circle r="105" fill="#fff3db"/><path fill="#221a55" d="M0-49 48-13 29 42H-29L-48-13ZM-39-97 0-65 39-97ZM-102-26-64-15-94 34ZM102-26 64-15 94 34ZM-70 77-40 55-28 101ZM70 77 40 55 28 101Z"/>',
-'<rect x="-112" y="-83" width="224" height="159" rx="48" fill="#fff1df"/><path fill="#fff1df" d="M-55 65V116L10 65Z"/><path d="M-69-17q17-33 34 0M35-17q17-33 34 0M-33 18Q0 67 33 18" stroke="#701345" stroke-width="12" fill="none"/>',
-'<rect x="-79" y="-108" width="158" height="216" rx="18" fill="#fff3dd"/><text fill="#c52346" y="46" font-size="142">♦</text>',
-'<circle r="102" fill="#ffcf51"/><circle r="75" fill="#33145f"/><text y="38" font-size="111">★</text><path d="M70 70 123 123" stroke="#ffcf51" stroke-width="30"/>'
-]
-function art(i){
-return `<svg aria-hidden="true" viewBox="-250 -175 500 350">
-<g fill="none" stroke="#fff" opacity=".32"><ellipse rx="242" ry="108" transform="rotate(-26)"/><ellipse rx="222" ry="143" transform="rotate(32)"/></g>
-${Array.from({length:12},(_,j)=>`<path transform="translate(${Math.cos(j*.524)*196} ${Math.sin(j*.524)*140}) scale(${j%3===0?1:.42})" fill="${j%2?'#ffbc52':'#fff'}" d="M0-21Q1 0 19 0Q0 2 0 21Q-2 0-19 0Q0-2 0-21"/>`).join('')}
-<g transform="rotate(${i%2?12:-12})" style="filter:drop-shadow(0 15px 0 #22094866)" text-anchor="middle" font-family="Arial" font-weight="900" fill="white">${shapes[i]}</g></svg>`
-}
-$('#hero').insertAdjacentHTML('afterbegin',art(0))
+
+const order=[0,3,5,4,2,1]
 const modal=$('dialog')
 function show(title,body){
 $('#details').innerHTML='<h2 id="title">'+title+'</h2>'+body
 modal.showModal()
 }
-function openGame(i){
-const [name,,type,,rules,url]=games[i]
-show(name,`<p>${type}</p><strong>Como jogar</strong><p>${rules}</p><a class="cta" href="${url}">Abrir jogo ↗</a>`)
-}
-$('.more').onclick=()=>openGame(0)
 $('#close').onclick=()=>modal.close()
-modal.onclick=e=>{if(e.target===modal && !modal.matches(':hover'))modal.close()}
 $('#about').onclick=()=>show('Sobre o InsertCoin','<p>Sou Rafael Cesar Alves. O InsertCoin reúne os jogos que crio para o navegador.</p><p>Você pode explorar o catálogo sem criar conta. Alguns jogos abrem em outros sites e têm seus próprios requisitos.</p>')
-games.forEach(([name,,type,summary,,,light,dark],i)=>{
-const card=document.createElement('article')
-card.innerHTML=`<button class="cover" tabindex="-1" aria-label="Detalhes de ${name}" style="--light:${light};--dark:${dark}">${art(i)}</button><div class="info"><small>${type}</small><button>${name} <span>↗</span></button><p>${summary}</p></div>`
-card.querySelectorAll('button').forEach(b=>b.onclick=()=>openGame(i))
-$('#grid').append(card)
+let selected=0
+const cards=order.map((id,i)=>{
+ const card=document.createElement('button')
+ card.className='cart'+(id===4?' long':'')
+ card.innerHTML='<strong aria-hidden="true">▼</strong><i></i><span>'+games[id][0]+'</span>'
+ card.style.setProperty('--col',(i%3)*50+'%')
+ card.style.setProperty('--row',i<3?'11%':'89%')
+ card.onclick=()=>selected===i?$('#rules').click():choose(i)
+ $('#shelf').append(card)
+ return card
 })
-for(const label of ['Todos',...new Set(games.map(g=>g[1]))]){
-const b=document.createElement('button')
-b.textContent=label
-b.onclick=()=>{
-let count=0
-document.querySelectorAll('article').forEach((card,i)=>{
-card.hidden=label!=='Todos'&&games[i][1]!==label
-if(!card.hidden)count++
+function choose(index){
+ selected=(index+6)%6
+ cards.forEach((card,i)=>{
+ const pos=(i-selected+8)%6-2
+ card.dataset.pos=pos
+ card.style.setProperty('--step',pos)
+ card.style.setProperty('--x',[18.5,31.6,50,68.4,81.5,50][pos+2]+'%')
+ card.style.setProperty('--w',[11.4,13.6,20,13.6,11.4,0][pos+2]+'%')
+ card.setAttribute('aria-current',String(pos===0))
+ card.tabIndex=pos===0?0:-1
+ })
+ const [name,,,description,,url]=games[order[selected]]
+ $('#summary').innerHTML='<span style="position:absolute;clip-path:inset(50%)">'+name+'. </span>'+description
+ $('#play').href=url
+ $('#play').setAttribute('aria-label','Jogar agora: '+name)
+}
+$('#prev').onclick=()=>choose(selected-1)
+$('#next').onclick=()=>choose(selected+1)
+$('#rules').onclick=()=>{
+ const [name,,type,,rules,url]=games[order[selected]]
+ show(name,'<b>'+type+'</b><p>'+rules+'</p><a href="'+url+'">Jogar agora ↗</a>')
+}
+$('#all').onclick=()=>{
+ show('Todos os jogos','<select aria-label="Categoria"><option>Todos</option><option>Com amigos</option><option>Futebol</option><option>Casual</option></select><section></section>')
+ const filter=$('select')
+ filter.onchange=()=>{
+ const list=$('section')
+ list.replaceChildren()
+ games.forEach(([name,type],i)=>{
+ if(filter.selectedIndex&&filter.value!==type)return
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{modal.close();choose(order.indexOf(i));$('#play').focus()}
+ list.append(b)
+ })
+ }
+ filter.onchange()
+}
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.altKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ choose(selected+(e.key==='ArrowRight'?1:-1))
+ if(cards.includes(document.activeElement))cards[selected].focus()
 })
-$('#count').textContent='('+count+')'
-for(const item of $('#filters').children)item.setAttribute('aria-pressed',item===b)
+let touch
+$('main').ontouchstart=e=>touch=e.touches[0]
+$('main').ontouchend=e=>{
+ if(!touch)return
+ const d=touch.clientX-e.changedTouches[0].clientX
+ if(Math.abs(d)>44&&Math.abs(d)>Math.abs(touch.clientY-e.changedTouches[0].clientY))choose(selected+Math.sign(d))
+ touch=null
 }
-$('#filters').append(b)
-}
-$('#filters button').click()
+choose(0)
 </script></body></html>
