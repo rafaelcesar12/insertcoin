@@ -33,6 +33,16 @@ dialog{width:min(92%,480px);border:1px solid #9b62bb;border-radius:22px;padding:
 @media(min-width:951px){main{min-height:54vw}h1{top:18.5%;font-size:4.2vw}.cart[aria-current=true] strong{font-size:2.35vw}.cart:not([aria-current=true]) span{font-size:10cqw}.cart.long span{font-size:7cqw}}
 @media(max-width:950px){.cart[aria-current=true]{width:min(38vw,30svh,285px)}}
 @media(max-width:620px){.cart[aria-current=true]{width:min(63vw,29svh,296px)}}
+@media(min-width:951px){
+ main{height:calc(100dvh - 72px);min-height:420px;max-height:none;container-type:size}
+ h1{font-size:min(4.2vw,7.5cqh)}
+ .cart{width:min(var(--w),25cqh)}
+ .cart[data-pos="2"],.cart[data-pos="-2"]{width:min(var(--w),21cqh)}
+ .cart[aria-current=true]{width:min(var(--w),36cqh)}
+ .cart[aria-current=true] strong{font-size:min(2.35vw,4cqh)}
+ #summary{font-size:clamp(16px,min(1.85vw,3.4cqh),36px);margin-bottom:min(1.5vw,2.5cqh)}
+ .actions{font-size:clamp(16px,min(1.7vw,3.1cqh),32px)}
+}
 </style>
 <body><header><a class="logo" href="/">InsertCoin</a><nav><button id="all">Jogos</button><a href="/voice.html" target="_blank" rel="noopener">Chamada ↗</a><button id="about">Sobre</button></nav></header>
 <main aria-label="Seleção de jogos"><h1><b>✦</b> Escolha seu jogo <b>✦</b></h1>
